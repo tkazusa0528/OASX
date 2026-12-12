@@ -118,7 +118,6 @@ class WindowService extends GetxService with WindowListener {
       size: initialSize,
       center: lastState == null,
       minimumSize: minimumSize,
-      backgroundColor: Colors.transparent,
       skipTaskbar: false,
       titleBarStyle: TitleBarStyle.hidden,
     );
