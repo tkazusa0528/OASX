@@ -1,0 +1,34 @@
+import 'package:get/get.dart';
+import 'package:oasx/modules/home/controllers/dashboard_controller.dart';
+import 'package:oasx/modules/home/controllers/income_controller.dart';
+import 'package:oasx/modules/home/controllers/screen_controller.dart';
+import 'package:oasx/modules/home/controllers/scroll_controller.dart';
+import 'package:oasx/modules/home/controllers/statistics_controller.dart';
+import 'package:oasx/modules/args/index.dart';
+
+class HomeBinding extends Bindings {
+  @override
+  void dependencies() {
+    if (!Get.isRegistered<ArgsController>()) {
+      Get.lazyPut<ArgsController>(() => ArgsController(), fenix: true);
+    }
+    if (!Get.isRegistered<HomeDashboardController>()) {
+      Get.put<HomeDashboardController>(HomeDashboardController(),
+          permanent: true);
+    }
+    if (!Get.isRegistered<HomeStatisticsController>()) {
+      Get.put<HomeStatisticsController>(HomeStatisticsController(),
+          permanent: true);
+    }
+    if (!Get.isRegistered<HomeIncomeController>()) {
+      Get.put<HomeIncomeController>(HomeIncomeController(),
+          permanent: true);
+    }
+    if (!Get.isRegistered<HomeScrollController>()) {
+      Get.put<HomeScrollController>(HomeScrollController(), permanent: true);
+    }
+    if (!Get.isRegistered<HomeScreenController>()) {
+      Get.put<HomeScreenController>(HomeScreenController(), permanent: true);
+    }
+  }
+}
